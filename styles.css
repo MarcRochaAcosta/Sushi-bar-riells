@@ -151,3 +151,4 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem)}h3{color:var(--gold)}
 #dtext{font-size:1.1rem;margin-block:12px;text-wrap:pretty}#dd{color:var(--gold)}
 .sheet .note{margin-block:12px;font-size:.8rem}.sheet{max-height:92svh;overflow-y:auto}
 .sheet{height:fit-content}
+#dcredit a{color:inherit;text-decoration:underline}

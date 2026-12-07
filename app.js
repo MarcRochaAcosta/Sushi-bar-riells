@@ -10,14 +10,14 @@ const TXT = {
     alergia:"Si tienes alguna alergia o intolerancia, consulta al personal antes de pedir.", pedido:"Tu pedido",
     aviso:"Este pedido todavía no se ha enviado. Cópialo y complétalo en la página de pedidos o enséñalo en el local.",
     copiar:"Copiar pedido", online:"Ir a la página de pedidos", copiado:"Pedido copiado", fallo:"No se ha podido copiar. Haz una captura de pantalla.",
-    ver_pedido:"Ver pedido", dibujos:"Las imágenes son orientativas. Los platos sin foto muestran un dibujo.", ficha:"Ver", nada:"No hay platos con esa búsqueda. Prueba con otro nombre o número.", piezas:"piezas", anadir:"Añadir", mapa:"Cómo llegar", llamar:"Llamar", vacio:"Aún no has añadido nada." },
+    ver_pedido:"Ver pedido", dibujos:"Las imágenes son orientativas y algunas son fotos de ejemplo. Los platos sin foto muestran un dibujo.", ejemplo:"Foto de ejemplo, el plato real puede ser distinto.", ficha:"Ver", nada:"No hay platos con esa búsqueda. Prueba con otro nombre o número.", piezas:"piezas", anadir:"Añadir", mapa:"Cómo llegar", llamar:"Llamar", vacio:"Aún no has añadido nada." },
   ca: { saltar:"Anar a la carta", casa:"Els rolls de la casa", carta:"Carta", barcos:"Barques", local:"El local", titulo:"Sushi per emportar a Riells",
     intro:"Tria els plats, mira el total i fes la comanda. Nigiri, rolls, barques, wok i planxa.", ver:"Veure la carta", grupo:"Sushi per compartir",
     btitulo:"Quants sou?", bintro:"Cada punt és una peça. Toca una safata per afegir-la.", buscar:"Cerca un plat o el seu número",
     alergia:"Si tens alguna al·lèrgia o intolerància, consulta el personal abans de demanar.", pedido:"La teva comanda",
     aviso:"Aquesta comanda encara no s'ha enviat. Copia-la i completa-la a la pàgina de comandes o ensenya-la al local.",
     copiar:"Copiar la comanda", online:"Anar a la pàgina de comandes", copiado:"Comanda copiada", fallo:"No s'ha pogut copiar. Fes una captura de pantalla.",
-    ver_pedido:"Veure la comanda", dibujos:"Les imatges són orientatives. Els plats sense foto mostren un dibuix.", ficha:"Veure", nada:"No hi ha plats amb aquesta cerca. Prova un altre nom o número.", piezas:"peces", anadir:"Afegir", mapa:"Com arribar-hi", llamar:"Trucar", vacio:"Encara no has afegit res." }
+    ver_pedido:"Veure la comanda", dibujos:"Les imatges són orientatives i algunes són fotos d'exemple. Els plats sense foto mostren un dibuix.", ejemplo:"Foto d'exemple, el plat real pot ser diferent.", ficha:"Veure", nada:"No hi ha plats amb aquesta cerca. Prova un altre nom o número.", piezas:"peces", anadir:"Afegir", mapa:"Com arribar-hi", llamar:"Trucar", vacio:"Encara no has afegit res." }
 };
 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -89,18 +89,27 @@ function renderMenu() {
 // Foto real si existe; si no hay o no carga, queda el dibujo.
 function picture(box, d, size) {
   box.innerHTML = ART(d.cat.id, d.name, d.num, d.note);
-  const id = PHOTOS[d.id];
-  if (!id) return;
+  const id = PHOTOS[d.id], stock = STOCK[d.id];
+  if (!id && !stock) return;
   const img = new Image();
   img.className = "photo"; img.alt = d.name; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
   img.onerror = () => img.remove();
-  img.src = `https://lite-es1.palmnet.co/img/${id}/${size}.webp`;
+  img.src = id ? `https://lite-es1.palmnet.co/img/${id}/${size}.webp`
+    : `https://images.unsplash.com/photo-${stock[0]}?auto=format&fit=crop&q=75&w=${size === "lg" ? 480 : 1000}`;
   box.append(img);
 }
 
 function openDish(d) {
   picture($("#dart"), d, "xxl");
   $("#dn").textContent = d.name;
+  const stock = !PHOTOS[d.id] && STOCK[d.id], credit = $("#dcredit");
+  credit.hidden = !stock;
+  if (stock) {
+    const a = el("a", "", [stock[1], "Unsplash"].filter(Boolean).join(" / "));
+    a.href = (stock[2] ? "https://unsplash.com/@" + stock[2] : "https://unsplash.com/") + "?utm_source=sushi_bar_w&utm_medium=referral";
+    a.target = "_blank"; a.rel = "noopener";
+    credit.replaceChildren(t("ejemplo") + " ", a);
+  }
   $("#dtext").textContent = DESC[d.id]?.[lang === "ca" ? 1 : 0] || "";
   $("#dd").textContent = [d.num && "Nº " + d.num, d.zh, eur(d.price)].filter(Boolean).join(" / ");
   $("#dadd").textContent = t("anadir") + " +";
