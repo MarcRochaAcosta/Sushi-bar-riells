@@ -4,14 +4,14 @@ const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 const TXT = {
-  es: { saltar:"Ir a la carta", carta:"Carta", barcos:"Barcos", local:"El local", titulo:"Sushi para llevar en Riells",
+  es: { saltar:"Ir a la carta", casa:"Los rolls de la casa", carta:"Carta", barcos:"Barcos", local:"El local", titulo:"Sushi para llevar en Riells",
     intro:"Elige tus platos, mira el total y haz el pedido. Nigiri, rolls, barcos, wok y plancha.", ver:"Ver la carta", grupo:"Sushi para compartir",
     btitulo:"¿Cuántos sois?", bintro:"Cada punto es una pieza. Toca una bandeja para añadirla.", buscar:"Busca un plato o su número",
     alergia:"Si tienes alguna alergia o intolerancia, consulta al personal antes de pedir.", pedido:"Tu pedido",
     aviso:"Este pedido todavía no se ha enviado. Cópialo y complétalo en la página de pedidos o enséñalo en el local.",
     copiar:"Copiar pedido", online:"Ir a la página de pedidos", copiado:"Pedido copiado", fallo:"No se ha podido copiar. Haz una captura de pantalla.",
     ver_pedido:"Ver pedido", dibujos:"Las imágenes son orientativas. Los platos sin foto muestran un dibujo.", ficha:"Ver", nada:"No hay platos con esa búsqueda. Prueba con otro nombre o número.", piezas:"piezas", anadir:"Añadir", mapa:"Cómo llegar", llamar:"Llamar", vacio:"Aún no has añadido nada." },
-  ca: { saltar:"Anar a la carta", carta:"Carta", barcos:"Barques", local:"El local", titulo:"Sushi per emportar a Riells",
+  ca: { saltar:"Anar a la carta", casa:"Els rolls de la casa", carta:"Carta", barcos:"Barques", local:"El local", titulo:"Sushi per emportar a Riells",
     intro:"Tria els plats, mira el total i fes la comanda. Nigiri, rolls, barques, wok i planxa.", ver:"Veure la carta", grupo:"Sushi per compartir",
     btitulo:"Quants sou?", bintro:"Cada punt és una peça. Toca una safata per afegir-la.", buscar:"Cerca un plat o el seu número",
     alergia:"Si tens alguna al·lèrgia o intolerància, consulta el personal abans de demanar.", pedido:"La teva comanda",
@@ -126,6 +126,13 @@ function renderStatic() {
       b.append(pic, dots, el("b", "", d.name), el("span", "", `${n} ${t("piezas")}, ${eur(d.price)}. ${t("anadir")} +`));
       li.append(b); return li;
     }));
+  $("#house").replaceChildren(...["rolls:130", "rolls:136", "rolls:138", "rolls:134"].map(id => {
+    const d = DISHES.get(id), li = el("li"), b = el("button"), pic = el("span", "shot"), txt = el("span", "txt");
+    b.type = "button"; b.onclick = () => openDish(d);
+    picture(pic, d, "xxl");
+    txt.append(el("b", "", d.name), el("span", "", d.note), el("strong", "", eur(d.price)));
+    b.append(pic, txt); li.append(b); return li;
+  }));
   const info = [el("p", "", CONFIG.direccion)];
   if (CONFIG.horario) info.push(el("p", "", CONFIG.horario));
   const link = (text, href) => { const a = el("a", "btn", text); a.href = href; return a; };
@@ -147,9 +154,9 @@ function spy() {
   });
 }
 
-$("#heroart").innerHTML = ART("barcos", "Barco grande", "155", "76 piezas");
-const belt = [["nigiri","Salmón"],["maki","Atún"],["frito","Takoyaki"],["rolls","Rainbow"],["temaki","Sake"],["aperitivo","Gyoza"],["arroz","Ramen"],["postres","Mochi"]]
-  .map(([c, n]) => `<span>${ART(c, n)}</span>`).join("");
+picture($("#heroart"), DISHES.get("barcos:155"), "xxxl");
+const belt = ["nigiri:71","maki:82","frito:18","rolls:131","temaki:101","aperitivo:7","arroz:49","sashimi:25"]
+  .map(id => `<span><img alt="" referrerpolicy="no-referrer" src="https://lite-es1.palmnet.co/img/${PHOTOS[id]}/lg.webp"></span>`).join("");
 $("#belt").innerHTML = belt + belt;
 $("#dclose").onclick = () => $("#dish").close();
 $("#dish").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };

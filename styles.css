@@ -100,3 +100,50 @@ h3{color:var(--indigo)}
 #dart .photo{object-fit:contain}
 #dart:has(.photo){aspect-ratio:1;max-height:60vh;margin:32px auto 12px}
 #dart:has(.photo) svg{visibility:hidden}
+
+/* Tema lacado: negro, oro y foto grande */
+:root{--indigo:#0d0c0b;--rice:#12110f;--ink:#f3ede2;--muted:#a79f92;--line:#f3ede21f;--salmon:#e0563a;--gold:#c9a86a;--card:#1b1916}
+body{color-scheme:dark;background:var(--rice);color:var(--ink)}
+h1,h2,h3,.brand,.boat b,.house b{font-family:"Shippori Mincho B1",serif;font-weight:500;letter-spacing:.01em}
+h2{font-size:clamp(2rem,4.5vw,3.2rem)}h3{color:var(--gold)}
+.group h3{border-bottom:1px solid var(--gold)}
+.hero{background:#0d0c0b;min-height:min(760px,calc(100svh - 64px));grid-template-columns:1fr;align-items:end;padding-top:140px;padding-bottom:64px;isolation:isolate}
+.hero .copy{position:relative;z-index:1;max-width:640px}
+.boatart{position:absolute;inset:0;z-index:-1}
+.boatart svg{position:absolute;right:4%;bottom:6%;width:50%}
+.boatart .photo{background:none;animation:settle 1.6s var(--out) both}
+@keyframes settle{from{transform:scale(1.07);opacity:0}}
+.boatart::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#0d0c0bf2 8%,#0d0c0b99 48%,#0d0c0b33)}
+.noren{z-index:1;border-top-color:var(--gold);gap:4px}
+.noren i{height:68px;background:#8f2a1c;font:500 1.7rem "Shippori Mincho B1",serif;border-radius:0 0 2px 2px}
+.btn{border-radius:2px;color:#fff;background:#b9402a;border-color:#b9402a}
+.btn.ghost{color:var(--ink);border-color:var(--gold);background:#0d0c0b80}
+.belt{background:#0d0c0b;border-block:1px solid var(--gold);padding-block:14px}
+#belt span{width:132px;height:132px;margin-inline:14px;border-radius:50%;overflow:hidden;border:4px solid var(--card);outline:1px solid var(--gold)}
+#belt img{width:100%;height:100%;object-fit:cover;display:block}
+.house{padding-block:96px 32px}
+#house{list-style:none;margin-top:32px}
+#house button{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:clamp(20px,5vw,72px);width:100%;text-align:left;padding-block:20px}
+#house li:nth-child(even) .shot{order:2}
+.shot{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}
+.shot .photo{transition:transform 600ms var(--out)}
+@media(hover:hover){#house button:hover .photo{transform:scale(1.04)}}
+.txt{display:grid;gap:10px}.txt b{font-size:clamp(1.4rem,3vw,2.2rem)}.txt span{color:var(--muted);max-width:36ch}.txt strong{color:var(--gold);font-size:1.2rem}
+@media(max-width:700px){#house button{grid-template-columns:1fr;gap:14px}#house li:nth-child(even) .shot{order:0}}
+.boat,.item{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:4px}
+.boat{border-bottom:2px solid var(--gold)}
+.dots i{background:var(--gold);box-shadow:none}
+.pic{border-bottom:0;background:#2a2621}.group:nth-child(n) .pic{background:#2a2621}
+@media(hover:hover){.pic:hover svg{transform:scale(1.04)}}
+.pic .n{background:#0d0c0bd9;color:var(--gold);border:0;border-radius:2px;rotate:none;z-index:1}
+.item p{font-weight:500}.price{color:var(--gold)}
+.add{background:none;border:1px solid var(--gold);color:var(--gold)}
+.add:active{background:var(--gold);color:#0d0c0b}
+.search input,.cats button{background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink)}
+.cats button{font-weight:500}.cats button[aria-current=true]{background:var(--gold);border-color:var(--gold);color:#0d0c0b}
+.cats{scrollbar-width:none}
+.place{background:var(--card)}
+.bar{border-radius:3px;background:#b9402a;color:#fff;box-shadow:0 10px 30px #0009}
+#cart,.sheet{background:var(--card);color:var(--ink)}.sheet{border:1px solid var(--gold);border-radius:4px}
+.photo{background:#2a2621}#dart .photo{background:none}
+@media(prefers-reduced-motion:reduce){.boatart .photo{animation:none}}
