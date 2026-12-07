@@ -10,14 +10,14 @@ const TXT = {
     alergia:"Si tienes alguna alergia o intolerancia, consulta al personal antes de pedir.", pedido:"Tu pedido",
     aviso:"Este pedido todavía no se ha enviado. Cópialo y complétalo en la página de pedidos o enséñalo en el local.",
     copiar:"Copiar pedido", online:"Ir a la página de pedidos", copiado:"Pedido copiado", fallo:"No se ha podido copiar. Haz una captura de pantalla.",
-    ver_pedido:"Ver pedido", dibujos:"Las ilustraciones son orientativas: la presentación real puede variar.", ficha:"Ver", nada:"No hay platos con esa búsqueda. Prueba con otro nombre o número.", piezas:"piezas", anadir:"Añadir", mapa:"Cómo llegar", llamar:"Llamar", vacio:"Aún no has añadido nada." },
+    ver_pedido:"Ver pedido", dibujos:"Las imágenes son orientativas. Los platos sin foto muestran un dibujo.", ficha:"Ver", nada:"No hay platos con esa búsqueda. Prueba con otro nombre o número.", piezas:"piezas", anadir:"Añadir", mapa:"Cómo llegar", llamar:"Llamar", vacio:"Aún no has añadido nada." },
   ca: { saltar:"Anar a la carta", carta:"Carta", barcos:"Barques", local:"El local", titulo:"Sushi per emportar a Riells",
     intro:"Tria els plats, mira el total i fes la comanda. Nigiri, rolls, barques, wok i planxa.", ver:"Veure la carta", grupo:"Sushi per compartir",
     btitulo:"Quants sou?", bintro:"Cada punt és una peça. Toca una safata per afegir-la.", buscar:"Cerca un plat o el seu número",
     alergia:"Si tens alguna al·lèrgia o intolerància, consulta el personal abans de demanar.", pedido:"La teva comanda",
     aviso:"Aquesta comanda encara no s'ha enviat. Copia-la i completa-la a la pàgina de comandes o ensenya-la al local.",
     copiar:"Copiar la comanda", online:"Anar a la pàgina de comandes", copiado:"Comanda copiada", fallo:"No s'ha pogut copiar. Fes una captura de pantalla.",
-    ver_pedido:"Veure la comanda", dibujos:"Les il·lustracions són orientatives: la presentació real pot variar.", ficha:"Veure", nada:"No hi ha plats amb aquesta cerca. Prova un altre nom o número.", piezas:"peces", anadir:"Afegir", mapa:"Com arribar-hi", llamar:"Trucar", vacio:"Encara no has afegit res." }
+    ver_pedido:"Veure la comanda", dibujos:"Les imatges són orientatives. Els plats sense foto mostren un dibuix.", ficha:"Veure", nada:"No hi ha plats amb aquesta cerca. Prova un altre nom o número.", piezas:"peces", anadir:"Afegir", mapa:"Com arribar-hi", llamar:"Trucar", vacio:"Encara no has afegit res." }
 };
 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -73,7 +73,7 @@ function renderMenu() {
       if (extra) p.append(el("small", "", extra));
       add.ariaLabel = `${t("anadir")} ${d.name}`;
       add.onclick = () => change(d.id, 1);
-      pic.type = "button"; pic.innerHTML = ART(c.id, d.name, d.num, d.note); pic.ariaLabel = `${t("ficha")} ${d.name}`;
+      pic.type = "button"; picture(pic, d, "lg"); pic.ariaLabel = `${t("ficha")} ${d.name}`;
       pic.onclick = () => openDish(d);
       if (d.num) pic.append(el("span", "n", d.num));
       li.append(pic, p, el("span", "price", eur(d.price)), add);
@@ -85,8 +85,20 @@ function renderMenu() {
   $("#list").replaceChildren(...(groups.length ? groups : [el("p", "note", t("nada"))]));
 }
 
+// Foto real si existe; si no hay o no carga, queda el dibujo.
+function picture(box, d, size) {
+  box.innerHTML = ART(d.cat.id, d.name, d.num, d.note);
+  const id = PHOTOS[d.id];
+  if (!id) return;
+  const img = new Image();
+  img.className = "photo"; img.alt = d.name; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+  img.onerror = () => img.remove();
+  img.src = `https://lite-es1.palmnet.co/img/${id}/${size}.webp`;
+  box.append(img);
+}
+
 function openDish(d) {
-  $("#dart").innerHTML = ART(d.cat.id, d.name, d.num, d.note);
+  picture($("#dart"), d, "xxl");
   $("#dn").textContent = d.name;
   $("#dd").textContent = [d.cat[lang], d.note, d.zh, eur(d.price)].filter(Boolean).join(". ");
   $("#dadd").textContent = t("anadir") + " +";
@@ -110,7 +122,7 @@ function renderStatic() {
       dots.ariaHidden = "true";
       for (let i = 0; i < n; i++) dots.append(el("i"));
       b.type = "button"; b.onclick = () => change(d.id, 1);
-      const pic = el("span", "boatpic"); pic.innerHTML = ART("barcos", d.name, d.num, d.note);
+      const pic = el("span", "boatpic"); picture(pic, d, "lg");
       b.append(pic, dots, el("b", "", d.name), el("span", "", `${n} ${t("piezas")}, ${eur(d.price)}. ${t("anadir")} +`));
       li.append(b); return li;
     }));
