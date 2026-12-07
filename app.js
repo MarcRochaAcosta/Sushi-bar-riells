@@ -77,6 +77,7 @@ function renderMenu() {
       pic.onclick = () => openDish(d);
       if (d.num) pic.append(el("span", "n", d.num));
       li.append(pic, p, el("span", "price", eur(d.price)), add);
+      li.onclick = e => { if (!e.target.closest("button")) openDish(d); };
       ul.append(li);
     });
     g.append(el("h3", "", c[lang]), ul);
@@ -100,7 +101,8 @@ function picture(box, d, size) {
 function openDish(d) {
   picture($("#dart"), d, "xxl");
   $("#dn").textContent = d.name;
-  $("#dd").textContent = [d.cat[lang], d.note, d.zh, eur(d.price)].filter(Boolean).join(". ");
+  $("#dtext").textContent = DESC[d.id]?.[lang === "ca" ? 1 : 0] || "";
+  $("#dd").textContent = [d.num && "Nº " + d.num, d.zh, eur(d.price)].filter(Boolean).join(" / ");
   $("#dadd").textContent = t("anadir") + " +";
   $("#dadd").onclick = () => { change(d.id, 1); $("#dish").close(); };
   $("#dish").showModal();

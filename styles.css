@@ -147,3 +147,7 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem)}h3{color:var(--gold)}
 #cart,.sheet{background:var(--card);color:var(--ink)}.sheet{border:1px solid var(--gold);border-radius:4px}
 .photo{background:#2a2621}#dart .photo{background:none}
 @media(prefers-reduced-motion:reduce){.boatart .photo{animation:none}}
+.item{cursor:pointer}
+#dtext{font-size:1.1rem;margin-block:12px;text-wrap:pretty}#dd{color:var(--gold)}
+.sheet .note{margin-block:12px;font-size:.8rem}.sheet{max-height:92svh;overflow-y:auto}
+.sheet{height:fit-content}
