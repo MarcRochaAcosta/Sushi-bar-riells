@@ -154,7 +154,8 @@ function spy() {
   });
 }
 
-picture($("#heroart"), DISHES.get("barcos:155"), "xxxl");
+picture($("#heroart"), DISHES.get("barcos:155"), "xl");
+const heroImg = $("#heroart img"); if (heroImg) heroImg.loading = "eager";
 const belt = ["nigiri:71","maki:82","frito:18","rolls:131","temaki:101","aperitivo:7","arroz:49","sashimi:25"]
   .map(id => `<span><img alt="" referrerpolicy="no-referrer" src="https://lite-es1.palmnet.co/img/${PHOTOS[id]}/lg.webp"></span>`).join("");
 $("#belt").innerHTML = belt + belt;
